@@ -1,3 +1,7 @@
+import { useState } from 'react';
+
+const SERVER_IP = 'ReziSMPend.aternos.me:52659';
+
 const styles = `
   *, *::before, *::after {
     box-sizing: border-box;
@@ -162,6 +166,9 @@ const styles = `
   }
 
   .rezi-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
     text-align: right;
     animation: reziSlideRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
   }
@@ -180,6 +187,57 @@ const styles = `
     font-weight: 600;
     line-height: 1.65;
     color: #ecfdf5;
+  }
+
+  .rezi-ip-box {
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(7, 13, 10, 0.85);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rezi-ip-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #86efac;
+  }
+
+  .rezi-ip-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ecfdf5;
+    user-select: all;
+  }
+
+  .rezi-copy-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    background: rgba(34, 197, 94, 0.2);
+    color: #dcfce7;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+  }
+
+  .rezi-copy-btn:hover {
+    background: rgba(34, 197, 94, 0.35);
+    border-color: #4ade80;
+    transform: translateY(-1px);
+  }
+
+  .rezi-copy-btn:active {
+    transform: translateY(0);
   }
 
   @keyframes reziDrop {
@@ -213,6 +271,24 @@ const styles = `
 `;
 
 function App() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyIp = async () => {
+    try {
+      await navigator.clipboard.writeText(SERVER_IP);
+    } catch {
+      const input = document.createElement('textarea');
+      input.value = SERVER_IP;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <>
       <style>{styles}</style>
@@ -251,6 +327,18 @@ function App() {
               Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был
               просто городом, а сейчас полноценный сервер.
             </p>
+
+            <div className="rezi-ip-box">
+              <span className="rezi-ip-label">IP сервера</span>
+              <code className="rezi-ip-value">{SERVER_IP}</code>
+              <button
+                type="button"
+                className="rezi-copy-btn"
+                onClick={handleCopyIp}
+              >
+                {copied ? 'Скопировано!' : 'Копировать'}
+              </button>
+            </div>
           </section>
         </main>
       </div>
