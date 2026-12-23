@@ -166,10 +166,19 @@ const styles = `
     animation: reziSlideRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
   }
 
-  .rezi-text {
-    font-size: 22px;
+  .rezi-label {
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4ade80;
+    margin-bottom: 14px;
+  }
+
+  .rezi-text {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.65;
     color: #ecfdf5;
   }
 
@@ -223,11 +232,25 @@ function App() {
 
         <main className="rezi-grid">
           <section className="rezi-card rezi-left">
-            <p className="rezi-text">история</p>
+            <p className="rezi-label">История</p>
+            <p className="rezi-text">
+              Все началось с меня - Cr3ngle_techtocks. Я написал Noizveshy -
+              &quot;перейди по приколу на энкохост&quot; он ответил &quot;я
+              доволен атерносом&quot; и задумался - &quot;хм а что если бы
+              создать свой сервер?&quot; и он создал самый первый сервер: Rezi
+              SMP - обычный город. Но его разрушили. Появилась 2 версия- новая.
+              Потом старая версия была удалена по неизвестной причине... И
+              появилась 3 версия: Игровой сервер Minecraft
+              &quot;ReziSMP&quot;, в котором есть ранги, сеты и ресы
+            </p>
           </section>
 
           <section className="rezi-card rezi-right">
-            <p className="rezi-text">Твой текст</p>
+            <p className="rezi-label">О сервере</p>
+            <p className="rezi-text">
+              Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был
+              просто городом, а сейчас полноценный сервер.
+            </p>
           </section>
         </main>
       </div>
