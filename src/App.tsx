@@ -3,6 +3,7 @@ import "./App.css";
 
 const SERVER_IP = "ReziSMPend.aternos.me:52659";
 const DISCORD_URL = "https://discord.gg/thAJmVxQP";
+const DISCORD_FORUM_URL = "https://discord.gg/Qgady2FKb";
 
 const ABOUT_TEXT =
   "Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был просто городом, а сейчас полноценный сервер.";
@@ -93,6 +94,14 @@ export default function App() {
           rel="noreferrer"
         >
           Discord
+        </a>
+        <a
+          className="topbar__link"
+          href={DISCORD_FORUM_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Discord (форум)
         </a>
       </header>
 
