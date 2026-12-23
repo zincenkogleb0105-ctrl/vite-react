@@ -5,7 +5,7 @@ const DISCORD_URL = "https://discord.gg";
 const DISCORD_FORUM_URL = "https://discord.gg";
 
 const PREVIEW_IMAGE_URL =
-  "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/refs/heads/main/image.png?token=GHSAT0AAAAAAEVLDUQD2WJY4QPX3LQONGZ22ZMC2PA";
+  "https://github.com/zincenkogleb0105-ctrl/vite-react/blob/0b8e1c708521d06063dcf776800d86ef61975c47/image.png";
 
 const ABOUT_TEXT =
   "Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был просто городом, а сейчас полноценный сервер.";
