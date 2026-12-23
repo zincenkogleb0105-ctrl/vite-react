@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import { useEffect, useState } from "react";
+
 
 const SERVER_IP = "ReziSMPend.aternos.me:52659";
 const DISCORD_URL = "https://discord.gg/thAJmVxQP";
