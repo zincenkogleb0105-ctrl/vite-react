@@ -2,6 +2,11 @@ import { useState } from 'react';
 
 const SERVER_IP = 'ReziSMPend.aternos.me:52659';
 
+const DISCORD_LINKS = [
+  { label: 'Основной Discord', url: 'https://discord.gg' },
+  { label: 'Новости и тикеты', url: 'https://discord.gg' },
+];
+
 const styles = `
   *, *::before, *::after {
     box-sizing: border-box;
@@ -20,11 +25,114 @@ const styles = `
     overflow-x: hidden;
   }
 
+  .rezi-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    padding: 0 clamp(16px, 3vw, 36px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(5, 7, 12, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    z-index: 50;
+  }
+
+  .rezi-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .rezi-brand-star {
+    font-size: 16px;
+    color: #cbd5e1;
+  }
+
+  .rezi-nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    list-style: none;
+  }
+
+  .rezi-nav-link {
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(226, 232, 240, 0.85);
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 2px;
+    transition: color 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .rezi-nav-link:hover {
+    color: #ffffff;
+  }
+
+  .rezi-dropdown {
+    position: relative;
+  }
+
+  .rezi-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 190px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(10, 14, 24, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rezi-dropdown-item {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .rezi-dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .rezi-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+
   .rezi-hero {
     position: fixed;
     inset: 0;
     overflow-y: auto;
-    padding: 36px clamp(20px, 4vw, 52px);
+    padding: 86px clamp(20px, 4vw, 52px) 36px;
     display: grid;
     grid-template-columns: minmax(250px, 1fr) auto minmax(270px, 1fr);
     align-items: center;
@@ -136,9 +244,13 @@ const styles = `
   }
 
   @media (max-width: 960px) {
+    .rezi-nav-links {
+      display: none;
+    }
+
     .rezi-hero {
       grid-template-columns: 1fr;
-      align-content: center;
+      align-content: start;
     }
 
     .rezi-center {
@@ -182,6 +294,7 @@ const styles = `
 
 function App() {
   const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleCopyIp = async () => {
     try {
@@ -202,8 +315,66 @@ function App() {
   return (
     <>
       <style>{styles}</style>
-      <main className="rezi-hero">
-        <section className="rezi-side rezi-side-left">
+
+      <nav className="rezi-nav">
+        <a className="rezi-brand" href="#top">
+          <span className="rezi-brand-star" aria-hidden="true">
+            ✧
+          </span>
+          Rezi SMP
+        </a>
+
+        <ul className="rezi-nav-links">
+          <li>
+            <a className="rezi-nav-link" href="#about">
+              О сервере
+            </a>
+          </li>
+          <li>
+            <a className="rezi-nav-link" href="#history">
+              История
+            </a>
+          </li>
+          <li className="rezi-dropdown">
+            <button
+              type="button"
+              className="rezi-nav-link"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              Discord ⌄
+            </button>
+            {menuOpen && (
+              <div className="rezi-dropdown-menu">
+                {DISCORD_LINKS.map((item) => (
+                  <a
+                    key={item.label}
+                    className="rezi-dropdown-item"
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        </ul>
+
+        <div className="rezi-nav-right">
+          <a
+            className="rezi-nav-link"
+            href={DISCORD_LINKS[0].url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Вступить в Discord
+          </a>
+        </div>
+      </nav>
+
+      <main id="top" className="rezi-hero">
+        <section id="about" className="rezi-side rezi-side-left">
           <p className="rezi-side-copy">
             Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был просто
             городом, а сейчас полноценный сервер.
@@ -225,7 +396,7 @@ function App() {
           <p className="rezi-hero-sub">MINECRAFT SERVER</p>
         </div>
 
-        <section className="rezi-side rezi-side-right">
+        <section id="history" className="rezi-side rezi-side-right">
           <p className="rezi-side-copy">
             Все началось с меня - Cr3ngle_techtocks. Я написал Noizveshy -
             &quot;перейди по приколу на энкохост&quot; он ответил &quot;я
