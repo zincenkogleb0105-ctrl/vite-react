@@ -14,8 +14,8 @@ const styles = `
     height: 100%;
     margin: 0;
     padding: 0;
-    background: #070b09;
-    color: #f0fdf4;
+    background: #090e1a;
+    color: #f8fafc;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
   }
@@ -24,98 +24,86 @@ const styles = `
     position: fixed;
     inset: 0;
     overflow-y: auto;
-    padding: 40px 32px 48px;
+    padding: 36px 28px 56px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 32px;
-    background-color: #070b09;
+    background-color: #090e1a;
     background-image:
-      radial-gradient(circle at 18% 12%, rgba(34, 197, 94, 0.24), transparent 42%),
-      radial-gradient(circle at 82% 88%, rgba(20, 184, 166, 0.22), transparent 44%),
-      linear-gradient(rgba(74, 222, 128, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(74, 222, 128, 0.06) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      radial-gradient(circle at 14% 16%, rgba(56, 114, 186, 0.36), transparent 44%),
+      radial-gradient(circle at 86% 42%, rgba(168, 112, 42, 0.28), transparent 42%);
   }
 
-  .rezi-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    pointer-events: none;
-    z-index: 0;
-    animation: reziFloat 9s ease-in-out infinite alternate;
-  }
-
-  .rezi-orb-1 {
-    width: 380px;
-    height: 380px;
-    top: -100px;
-    left: -80px;
-    background: rgba(34, 197, 94, 0.35);
-  }
-
-  .rezi-orb-2 {
-    width: 360px;
-    height: 360px;
-    bottom: -100px;
-    right: -80px;
-    background: rgba(16, 185, 129, 0.3);
-    animation-delay: -4.5s;
-  }
-
-  .rezi-header {
+  .rezi-hero {
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: 1200px;
-    padding: 34px 32px;
+    min-height: 290px;
+    padding: 56px 28px;
     border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    background: linear-gradient(145deg, rgba(16, 28, 22, 0.9), rgba(10, 17, 14, 0.85));
-    border: 1px solid rgba(74, 222, 128, 0.35);
-    box-shadow:
-      0 20px 50px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(134, 239, 172, 0.2);
-    backdrop-filter: blur(14px);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 16% 18%, rgba(71, 130, 204, 0.32), transparent 48%),
+      radial-gradient(circle at 88% 86%, rgba(180, 118, 40, 0.28), transparent 45%),
+      linear-gradient(135deg, #0b1324 0%, #090e1a 55%, #121012 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     animation: reziDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .rezi-badge {
-    display: inline-flex;
+  .rezi-hero-row {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #86efac;
-    background: rgba(34, 197, 94, 0.16);
-    border: 1px solid rgba(74, 222, 128, 0.4);
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(16px, 3vw, 34px);
   }
 
-  .rezi-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 10px #4ade80;
-    animation: reziPulse 1.8s ease-in-out infinite;
-  }
-
-  .rezi-title {
-    font-size: clamp(22px, 2.8vw, 34px);
+  .rezi-side-word {
+    font-size: clamp(16px, 2vw, 24px);
     font-weight: 800;
-    line-height: 1.3;
-    background: linear-gradient(90deg, #ffffff, #4ade80, #5eead4, #ffffff);
-    background-size: 240% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: reziShine 5.5s linear infinite;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(241, 245, 249, 0.92);
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+  }
+
+  .rezi-side-left {
+    transform: rotate(-8deg) translateY(4px);
+  }
+
+  .rezi-side-right {
+    transform: rotate(8deg) translateY(4px);
+  }
+
+  .rezi-hero-title {
+    font-size: clamp(44px, 7.2vw, 88px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow:
+      0 0 18px rgba(255, 255, 255, 0.75),
+      0 0 42px rgba(186, 230, 253, 0.55);
+    animation: reziGlow 3.6s ease-in-out infinite alternate;
+  }
+
+  .rezi-hero-sub {
+    margin-top: 14px;
+    font-size: clamp(12px, 1.3vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.44em;
+    padding-left: 0.44em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, 0.85);
   }
 
   .rezi-grid {
@@ -127,15 +115,15 @@ const styles = `
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 28px;
-    min-height: 320px;
+    min-height: 300px;
   }
 
   .rezi-card {
     position: relative;
     padding: 32px;
     border-radius: 22px;
-    background: linear-gradient(160deg, rgba(15, 25, 20, 0.88), rgba(9, 15, 12, 0.84));
-    border: 1px solid rgba(74, 222, 128, 0.22);
+    background: rgba(13, 19, 34, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.2);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(14px);
     overflow: hidden;
@@ -148,16 +136,14 @@ const styles = `
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #22c55e, #2dd4bf);
+    height: 3px;
+    background: linear-gradient(90deg, #60a5fa, #f59e0b);
   }
 
   .rezi-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(74, 222, 128, 0.65);
-    box-shadow:
-      0 24px 55px rgba(0, 0, 0, 0.55),
-      0 0 28px rgba(34, 197, 94, 0.2);
+    border-color: rgba(147, 197, 253, 0.5);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
   }
 
   .rezi-left {
@@ -176,9 +162,9 @@ const styles = `
   .rezi-label {
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #4ade80;
+    color: #93c5fd;
     margin-bottom: 14px;
   }
 
@@ -186,15 +172,15 @@ const styles = `
     font-size: 19px;
     font-weight: 600;
     line-height: 1.65;
-    color: #ecfdf5;
+    color: #f1f5f9;
   }
 
   .rezi-ip-box {
     margin-top: 22px;
     padding: 14px 16px;
     border-radius: 14px;
-    background: rgba(7, 13, 10, 0.85);
-    border: 1px solid rgba(74, 222, 128, 0.35);
+    background: rgba(8, 12, 22, 0.88);
+    border: 1px solid rgba(147, 197, 253, 0.32);
     display: inline-flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -207,23 +193,23 @@ const styles = `
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #86efac;
+    color: #fcd34d;
   }
 
   .rezi-ip-value {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 15px;
     font-weight: 700;
-    color: #ecfdf5;
+    color: #f8fafc;
     user-select: all;
   }
 
   .rezi-copy-btn {
     padding: 8px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(74, 222, 128, 0.5);
-    background: rgba(34, 197, 94, 0.2);
-    color: #dcfce7;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    background: rgba(59, 130, 246, 0.22);
+    color: #eff6ff;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -231,8 +217,8 @@ const styles = `
   }
 
   .rezi-copy-btn:hover {
-    background: rgba(34, 197, 94, 0.35);
-    border-color: #4ade80;
+    background: rgba(59, 130, 246, 0.38);
+    border-color: #93c5fd;
     transform: translateY(-1px);
   }
 
@@ -241,32 +227,31 @@ const styles = `
   }
 
   @keyframes reziDrop {
-    from { opacity: 0; transform: translateY(-26px); }
+    from { opacity: 0; transform: translateY(-24px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes reziSlideLeft {
-    from { opacity: 0; transform: translateX(-36px); }
+    from { opacity: 0; transform: translateX(-34px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
   @keyframes reziSlideRight {
-    from { opacity: 0; transform: translateX(36px); }
+    from { opacity: 0; transform: translateX(34px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
-  @keyframes reziFloat {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(40px, 30px) scale(1.15); }
-  }
-
-  @keyframes reziShine {
-    to { background-position: 240% center; }
-  }
-
-  @keyframes reziPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.4); opacity: 0.55; }
+  @keyframes reziGlow {
+    from {
+      text-shadow:
+        0 0 14px rgba(255, 255, 255, 0.65),
+        0 0 32px rgba(186, 230, 253, 0.4);
+    }
+    to {
+      text-shadow:
+        0 0 22px rgba(255, 255, 255, 0.9),
+        0 0 52px rgba(186, 230, 253, 0.72);
+    }
   }
 `;
 
@@ -293,17 +278,13 @@ function App() {
     <>
       <style>{styles}</style>
       <div className="rezi-page">
-        <div className="rezi-orb rezi-orb-1" aria-hidden="true" />
-        <div className="rezi-orb rezi-orb-2" aria-hidden="true" />
-
-        <header className="rezi-header">
-          <div className="rezi-badge">
-            <span className="rezi-dot" aria-hidden="true" />
-            Minecraft Server
+        <header className="rezi-hero">
+          <div className="rezi-hero-row">
+            <span className="rezi-side-word rezi-side-left">ТВОЯ</span>
+            <h1 className="rezi-hero-title">REZI SMP</h1>
+            <span className="rezi-side-word rezi-side-right">ТЕКСТ</span>
           </div>
-          <h1 className="rezi-title">
-            Rezi SMP - Сервер по майнкрафту, созданный Noizveshy.
-          </h1>
+          <p className="rezi-hero-sub">MINECRAFT SERVER</p>
         </header>
 
         <main className="rezi-grid">
