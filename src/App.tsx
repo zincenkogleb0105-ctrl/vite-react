@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./App.css";
 
 const SERVER_IP = "ReziSMPend.aternos.me:52659";
-const DISCORD_URL = "https://discord.gg";
+const DISCORD_URL = "https://discord.gg/thAJmVxQP";
 
 const ABOUT_TEXT =
   "Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был просто городом, а сейчас полноценный сервер.";
