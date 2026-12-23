@@ -1,3 +1,12 @@
+import { useEffect, useState } from "react";
+
+const SERVER_IP = "ReziSMPend.aternos.me:52659";
+const DISCORD_URL = "https://discord.gg";
+const DISCORD_FORUM_URL = "https://discord.gg";
+
+const PREVIEW_IMAGE_URL =
+  "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/refs/heads/main/image.png?token=GHSAT0AAAAAAEVLDUQD2WJY4QPX3LQONGZ22ZMC2PA";
+
 const ABOUT_TEXT =
   "Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был просто городом, а сейчас полноценный сервер.";
 
@@ -43,7 +52,7 @@ const styles = `
     filter: blur(110px);
     opacity: 0.35;
     pointer-events: none;
-    animation: pulseGlow 7s ease-in-out infinite alternate;
+    animation: pulseGlow 14s ease-in-out infinite alternate;
   }
 
   .hero__glow--left {
@@ -56,7 +65,7 @@ const styles = `
     right: -90px;
     top: -80px;
     background: #d89638;
-    animation-delay: 2s;
+    animation-delay: 4s;
   }
 
   .topbar {
@@ -85,7 +94,7 @@ const styles = `
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
-    transition: background 0.25s ease, color 0.25s ease;
+    transition: background 0.5s ease, color 0.5s ease;
   }
 
   .topbar__link:hover {
@@ -113,19 +122,19 @@ const styles = `
     padding: 26px 28px;
     backdrop-filter: blur(14px);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.7s ease, border-color 0.7s ease, box-shadow 0.7s ease;
   }
 
   .card--left {
     transform: rotate(-3.5deg);
-    animation: slideInLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
-      floatLeft 6s ease-in-out 0.9s infinite;
+    animation: slideInLeft 1.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+      floatLeft 12s ease-in-out 1.8s infinite;
   }
 
   .card--right {
     transform: rotate(3.5deg);
-    animation: slideInRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
-      floatRight 6.5s ease-in-out 1.1s infinite;
+    animation: slideInRight 1.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+      floatRight 13s ease-in-out 2.2s infinite;
   }
 
   .card:hover {
@@ -172,7 +181,7 @@ const styles = `
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s ease, background 0.25s ease;
+    transition: transform 0.4s ease, background 0.5s ease;
   }
 
   .btn-pill:hover {
@@ -182,7 +191,7 @@ const styles = `
 
   .center-title {
     text-align: center;
-    animation: zoomTitle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: zoomTitle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .center-title__main {
@@ -210,13 +219,14 @@ const styles = `
     align-items: center;
     justify-content: center;
     padding: 24px;
+    overflow-y: auto;
     background: rgba(4, 9, 18, 0.62);
     backdrop-filter: blur(8px);
-    animation: backdropIn 0.24s ease both;
+    animation: backdropIn 0.48s ease both;
   }
 
   .modal-backdrop.is-closing {
-    animation: backdropOut 0.24s ease both;
+    animation: backdropOut 0.48s ease both;
   }
 
   .detail-card {
@@ -224,6 +234,8 @@ const styles = `
     z-index: 2;
     max-width: 720px;
     width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
     background: rgba(17, 25, 38, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 22px;
@@ -244,20 +256,29 @@ const styles = `
     color: #e6eef9;
   }
 
+  .detail-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
   .detail-card--about {
-    animation: flyFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: flyFromLeft 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .detail-card--about.is-closing {
-    animation: flyToLeft 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+    animation: flyToLeft 0.48s cubic-bezier(0.4, 0, 1, 1) both;
   }
 
   .detail-card--history {
-    animation: flyFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: flyFromRight 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .detail-card--history.is-closing {
-    animation: flyToRight 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+    animation: flyToRight 0.48s cubic-bezier(0.4, 0, 1, 1) both;
   }
 
   @keyframes backdropIn {
@@ -389,7 +410,7 @@ const styles = `
     .card--left,
     .card--right {
       transform: none;
-      animation: zoomTitle 0.7s ease both;
+      animation: zoomTitle 1.4s ease both;
     }
 
     .card__text--right {
@@ -413,16 +434,16 @@ function playCardSound(opening: boolean) {
 
     osc.type = "sine";
     osc.frequency.setValueAtTime(opening ? 220 : 460, now);
-    osc.frequency.exponentialRampToValueAtTime(opening ? 480 : 190, now + 0.16);
+    osc.frequency.exponentialRampToValueAtTime(opening ? 480 : 190, now + 0.32);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+    gain.gain.linearRampToValueAtTime(0.06, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.19);
+    osc.stop(now + 0.38);
     osc.onended = () => ctx.close();
   } catch {
     // браузер может заблокировать звук до первого клика
@@ -453,7 +474,7 @@ export default function App() {
       setView("home");
       setClosing(false);
       window.location.hash = "";
-    }, 240);
+    }, 480);
   };
 
   useEffect(() => {
@@ -562,6 +583,11 @@ export default function App() {
               <p className="detail-card__text">
                 {view === "about" ? ABOUT_TEXT : HISTORY_TEXT}
               </p>
+              <img
+                className="detail-card__image"
+                src={PREVIEW_IMAGE_URL}
+                alt="Rezi SMP"
+              />
             </section>
           </div>
         )}
