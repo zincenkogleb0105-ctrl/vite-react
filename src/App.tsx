@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 const SERVER_IP = "ReziSMPend.aternos.me:52659";
-const DISCORD_URL = "https://discord.gg";
-const DISCORD_FORUM_URL = "https://discord.gg";
+const DISCORD_URL = "https://discord.gg/thAJmVxQP";
+const DISCORD_FORUM_URL = "https://discord.gg/Qgady2FKb";
 
 const PREVIEW_IMAGE_URL =
   "https://github.com/zincenkogleb0105-ctrl/vite-react/blob/0b8e1c708521d06063dcf776800d86ef61975c47/image.png";
