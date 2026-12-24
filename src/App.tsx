@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const SERVER_IP = "ReziSMPend.aternos.me:52659";
 const DISCORD_URL = "https://discord.gg/thAJmVxQP";
@@ -6,13 +6,30 @@ const DISCORD_FORUM_URL = "https://discord.gg/Qgady2FKb";
 
 const PREVIEW_IMAGE_URL =
   "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/main/image.png";
+const PHOTO_1_URL =
+  "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/main/Photo1.jpe";
+const PHOTO_2_URL =
+  "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/main/photo2.jpe";
+const PHOTO_3_URL =
+  "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/main/photo3.jpe";
+
+const ABOUT_IMAGE_URL = PREVIEW_IMAGE_URL;
+const HISTORY_IMAGE_URL = PHOTO_1_URL;
+
+const GALLERY_IMAGES = [
+  { src: PREVIEW_IMAGE_URL, alt: "Rezi SMP" },
+  { src: PHOTO_1_URL, alt: "Rezi SMP — фото 1" },
+  { src: PHOTO_2_URL, alt: "Rezi SMP — фото 2" },
+  { src: PHOTO_3_URL, alt: "Rezi SMP — фото 3" },
+];
+
 const ABOUT_TEXT =
   "Rezi SMP - Сервер сделанный тиктокером Noizveshy. Раньше был просто городом, а сейчас полноценный сервер.";
 
 const HISTORY_TEXT =
   'Все началось с меня - Cr3ngle_techtocks. Я написал Noizveshy - "перейди по приколу на энкохост" он ответил "я доволен атерносом" и задумался - "хм а что если бы создать свой сервер?" и он создал самый первый сервер: Rezi SMP - обычный город. Но его разрушили. Появилась 2 версия- новая. Потом старая версия была удалена по неизвестной причине... И появилась 3 версия: Игровой сервер Minecraft "ReziSMP", в котором есть ранги, сеты и ресы';
 
-type View = "home" | "about" | "history";
+type View = "home" | "about" | "history" | "gallery";
 
 const styles = `
   * {
@@ -418,6 +435,13 @@ const styles = `
   }
 `;
 
+function getViewFromHash(): View {
+  if (window.location.hash === "#about") return "about";
+  if (window.location.hash === "#history") return "history";
+  if (window.location.hash === "#gallery") return "gallery";
+  return "home";
+}
+
 function playCardSound(opening: boolean) {
   try {
     const AudioCtx =
@@ -450,31 +474,39 @@ function playCardSound(opening: boolean) {
 }
 
 export default function App() {
-  const [view, setView] = useState<View>(() => {
-    if (window.location.hash === "#about") return "about";
-    if (window.location.hash === "#history") return "history";
-    return "home";
-  });
+  const [view, setView] = useState<View>(getViewFromHash);
   const [closing, setClosing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
 
-  const openView = (next: "about" | "history") => {
+  const openView = useCallback((next: Exclude<View, "home">) => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
     setClosing(false);
     setView(next);
     window.location.hash = `#${next}`;
     playCardSound(true);
-  };
+  }, []);
 
-  const closeView = () => {
+  const closeView = useCallback(() => {
     if (view === "home" || closing) return;
     setClosing(true);
     playCardSound(false);
-    window.setTimeout(() => {
+    closeTimerRef.current = window.setTimeout(() => {
       setView("home");
       setClosing(false);
-      window.location.hash = "";
+      closeTimerRef.current = null;
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search
+        );
+      }
     }, 480);
-  };
+  }, [view, closing]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -482,7 +514,20 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, [closeView]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setClosing(false);
+      setView(getViewFromHash());
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   const handleCopyIp = async () => {
     try {
@@ -499,6 +544,12 @@ export default function App() {
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const modalAnimClass =
+    view === "about" ? "detail-card--about" : "detail-card--history";
+
+  const modalTitle =
+    view === "about" ? "О сервере" : view === "history" ? "История" : "Галерея";
+
   return (
     <>
       <style>{styles}</style>
@@ -512,7 +563,7 @@ export default function App() {
             className="topbar__link"
             onClick={() => openView("about")}
           >
-            Об сервере
+            О сервере
           </button>
           <button
             type="button"
@@ -520,6 +571,13 @@ export default function App() {
             onClick={() => openView("history")}
           >
             История
+          </button>
+          <button
+            type="button"
+            className="topbar__link"
+            onClick={() => openView("gallery")}
+          >
+            Галерея
           </button>
           <a
             className="topbar__link"
@@ -570,23 +628,45 @@ export default function App() {
             onClick={closeView}
           >
             <section
-              className={`detail-card detail-card--${view} ${closing ? "is-closing" : ""}`}
+              className={`detail-card ${modalAnimClass} ${closing ? "is-closing" : ""}`}
               onClick={(e) => e.stopPropagation()}
             >
               <button type="button" className="btn-pill" onClick={closeView}>
                 ← Назад
               </button>
-              <h2 className="detail-card__title">
-                {view === "about" ? "Об сервере" : "История"}
-              </h2>
-              <p className="detail-card__text">
-                {view === "about" ? ABOUT_TEXT : HISTORY_TEXT}
-              </p>
-              <img
-                className="detail-card__image"
-                src={PREVIEW_IMAGE_URL}
-                alt="Rezi SMP"
-              />
+              <h2 className="detail-card__title">{modalTitle}</h2>
+
+              {view === "about" && (
+                <>
+                  <p className="detail-card__text">{ABOUT_TEXT}</p>
+                  <img
+                    className="detail-card__image"
+                    src={ABOUT_IMAGE_URL}
+                    alt="Rezi SMP — о сервере"
+                  />
+                </>
+              )}
+
+              {view === "history" && (
+                <>
+                  <p className="detail-card__text">{HISTORY_TEXT}</p>
+                  <img
+                    className="detail-card__image"
+                    src={HISTORY_IMAGE_URL}
+                    alt="Rezi SMP — история"
+                  />
+                </>
+              )}
+
+              {view === "gallery" &&
+                GALLERY_IMAGES.map((img) => (
+                  <img
+                    key={img.src}
+                    className="detail-card__image"
+                    src={img.src}
+                    alt={img.alt}
+                  />
+                ))}
             </section>
           </div>
         )}
