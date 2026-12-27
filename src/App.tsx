@@ -3,6 +3,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const SERVER_IP = "ReziSMPend.aternos.me:52659";
 const DISCORD_URL = "https://discord.gg/thAJmVxQP";
 const DISCORD_FORUM_URL = "https://discord.gg/Qgady2FKb";
+const PROFILE_LINKS = [
+  {
+    id: "noizveshy",
+    label: "Тикток Аккаунт",
+    handle: "@noizveshy",
+    url: "https://www.tiktok.com/@noizveshy",
+  },
+  {
+    id: "blood_moon499",
+    label: "Тикток Аккаунт",
+    handle: "@blood_moon499",
+    url: "https://www.tiktok.com/@blood_moon499?_r=1&_t=ZS-9CaBuKBUFTI",
+  },
+];
 
 const PREVIEW_IMAGE_URL =
   "https://raw.githubusercontent.com/zincenkogleb0105-ctrl/vite-react/main/image.png";
@@ -29,7 +43,7 @@ const ABOUT_TEXT =
 const HISTORY_TEXT =
   'Все началось с меня - Cr3ngle_techtocks. Я написал Noizveshy - "перейди по приколу на энкохост" он ответил "я доволен атерносом" и задумался - "хм а что если бы создать свой сервер?" и он создал самый первый сервер: Rezi SMP - обычный город. Но его разрушили. Появилась 2 версия- новая. Потом старая версия была удалена по неизвестной причине... И появилась 3 версия: Игровой сервер Minecraft "ReziSMP", в котором есть ранги, сеты и ресы';
 
-type View = "home" | "about" | "history" | "gallery";
+type View = "home" | "about" | "history" | "gallery" | "profiles";
 
 const styles = `
   * {
@@ -38,16 +52,30 @@ const styles = `
     padding: 0;
   }
 
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     font-family: "Inter", "Segoe UI", system-ui, sans-serif;
     background: #07111e;
     color: #f4f7fb;
-    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -91,6 +119,9 @@ const styles = `
     transform: translateX(-50%);
     z-index: 10;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: calc(100vw - 24px);
     gap: 10px;
     padding: 8px 14px;
     border-radius: 999px;
@@ -186,6 +217,9 @@ const styles = `
     border-radius: 999px;
     font-size: 13px;
     font-weight: 700;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .btn-pill {
@@ -211,7 +245,7 @@ const styles = `
   }
 
   .center-title__main {
-    font-size: clamp(46px, 5.6vw, 76px);
+    font-size: clamp(32px, 5.6vw, 76px);
     font-weight: 900;
     letter-spacing: 0.04em;
     color: #ffffff;
@@ -236,6 +270,7 @@ const styles = `
     justify-content: center;
     padding: 24px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: rgba(4, 9, 18, 0.62);
     backdrop-filter: blur(8px);
     animation: backdropIn 0.48s ease both;
@@ -251,13 +286,21 @@ const styles = `
     max-width: 720px;
     width: 100%;
     max-height: 90vh;
+    max-height: 90dvh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     background: rgba(17, 25, 38, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 22px;
     padding: 32px;
     backdrop-filter: blur(14px);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  }
+
+  .detail-card__header {
+    display: flex;
+    align-items: center;
   }
 
   .detail-card__title {
@@ -279,6 +322,50 @@ const styles = `
     margin-top: 20px;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .profile-row {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(10, 16, 26, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .profile-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .profile-row__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(235, 242, 252, 0.72);
+  }
+
+  .profile-row__link {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f5be60;
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .profile-row__link:hover {
+    text-decoration: underline;
+  }
+
+  .profile-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .detail-card--about {
@@ -413,10 +500,36 @@ const styles = `
     }
   }
 
+  @keyframes mobileModalIn {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes mobileModalOut {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+    }
+  }
+
   @media (max-width: 1024px) {
+    .hero {
+      padding: 108px 24px 40px;
+    }
+
     .stage {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
     .center-title {
@@ -426,11 +539,213 @@ const styles = `
     .card--left,
     .card--right {
       transform: none;
-      animation: zoomTitle 1.4s ease both;
+      animation: zoomTitle 0.9s ease both;
     }
 
     .card__text--right {
       text-align: left;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      justify-content: flex-start;
+      gap: 20px;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(36px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    .hero__glow {
+      width: 240px;
+      height: 240px;
+      filter: blur(80px);
+      opacity: 0.28;
+    }
+
+    .topbar {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    .topbar__link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: normal;
+      border-radius: 14px;
+      background: rgba(17, 25, 38, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .topbar__link:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar__link:active {
+      transform: scale(0.97);
+      background: rgba(245, 190, 96, 0.2);
+      border-color: rgba(245, 190, 96, 0.45);
+    }
+
+    .stage {
+      gap: 16px;
+      margin: 0;
+    }
+
+    .center-title {
+      padding: 4px 4px 2px;
+    }
+
+    .center-title__main {
+      font-size: clamp(32px, 11.5vw, 52px);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      white-space: normal;
+    }
+
+    .center-title__sub {
+      margin-top: 6px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+    }
+
+    .card {
+      padding: 18px 16px;
+      border-radius: 16px;
+    }
+
+    .card__text {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .ip-row {
+      margin-top: 16px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .ip-badge {
+      text-align: center;
+      padding: 11px 14px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.98);
+    }
+
+    .ip-row .btn-pill {
+      width: 100%;
+    }
+
+    .modal-backdrop {
+      align-items: flex-start;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+    }
+
+    .detail-card {
+      max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .detail-card__header {
+      position: sticky;
+      top: -16px;
+      z-index: 3;
+      margin: -16px -16px 0;
+      padding: 14px 16px 12px;
+      background: rgba(17, 25, 38, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .detail-card__title {
+      margin-top: 14px;
+      font-size: 22px;
+    }
+
+    .detail-card__text {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .detail-card__image {
+      margin-top: 14px;
+      border-radius: 12px;
+    }
+
+    .profile-row {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 14px;
+      gap: 14px;
+    }
+
+    .profile-row__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .profile-row__actions .btn-pill {
+      width: 100%;
+    }
+
+    .detail-card--about,
+    .detail-card--history {
+      animation: mobileModalIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .detail-card--about.is-closing,
+    .detail-card--history.is-closing {
+      animation: mobileModalOut 0.48s ease-in both;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .topbar {
+      grid-template-columns: 1fr;
     }
   }
 `;
@@ -439,6 +754,7 @@ function getViewFromHash(): View {
   if (window.location.hash === "#about") return "about";
   if (window.location.hash === "#history") return "history";
   if (window.location.hash === "#gallery") return "gallery";
+  if (window.location.hash === "#profiles") return "profiles";
   return "home";
 }
 
@@ -476,8 +792,9 @@ function playCardSound(opening: boolean) {
 export default function App() {
   const [view, setView] = useState<View>(getViewFromHash);
   const [closing, setClosing] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   const openView = useCallback((next: Exclude<View, "home">) => {
     if (closeTimerRef.current !== null) {
@@ -529,26 +846,55 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  const handleCopyIp = async () => {
+  const copyText = async (value: string, key: string) => {
     try {
-      await navigator.clipboard.writeText(SERVER_IP);
+      await navigator.clipboard.writeText(value);
     } catch {
       const input = document.createElement("input");
-      input.value = SERVER_IP;
+      input.value = value;
       document.body.appendChild(input);
       input.select();
       document.execCommand("copy");
       document.body.removeChild(input);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    setCopiedKey(key);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedKey(null);
+      copyTimerRef.current = null;
+    }, 1800);
   };
+
+  useEffect(() => {
+    if (view === "home") return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [view]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const modalAnimClass =
     view === "about" ? "detail-card--about" : "detail-card--history";
 
   const modalTitle =
-    view === "about" ? "О сервере" : view === "history" ? "История" : "Галерея";
+    view === "about"
+      ? "О сервере"
+      : view === "history"
+        ? "История"
+        : view === "profiles"
+          ? "Профили"
+          : "Галерея";
 
   return (
     <>
@@ -579,6 +925,13 @@ export default function App() {
           >
             Галерея
           </button>
+          <button
+            type="button"
+            className="topbar__link"
+            onClick={() => openView("profiles")}
+          >
+            Профили
+          </button>
           <a
             className="topbar__link"
             href={DISCORD_URL}
@@ -605,9 +958,9 @@ export default function App() {
               <button
                 type="button"
                 className="btn-pill"
-                onClick={handleCopyIp}
+                onClick={() => copyText(SERVER_IP, "ip")}
               >
-                {copied ? "Скопировано!" : "Копировать"}
+                {copiedKey === "ip" ? "Скопировано!" : "Копировать"}
               </button>
             </div>
           </article>
@@ -631,9 +984,11 @@ export default function App() {
               className={`detail-card ${modalAnimClass} ${closing ? "is-closing" : ""}`}
               onClick={(e) => e.stopPropagation()}
             >
-              <button type="button" className="btn-pill" onClick={closeView}>
-                ← Назад
-              </button>
+              <div className="detail-card__header">
+                <button type="button" className="btn-pill" onClick={closeView}>
+                  ← Назад
+                </button>
+              </div>
               <h2 className="detail-card__title">{modalTitle}</h2>
 
               {view === "about" && (
@@ -667,6 +1022,49 @@ export default function App() {
                     alt={img.alt}
                   />
                 ))}
+
+              {view === "profiles" &&
+                PROFILE_LINKS.map((profile) => {
+                  const handleKey = `${profile.id}-handle`;
+                  const urlKey = `${profile.id}-url`;
+                  return (
+                    <div key={profile.id} className="profile-row">
+                      <div className="profile-row__info">
+                        <span className="profile-row__label">
+                          {profile.label}
+                        </span>
+                        <a
+                          className="profile-row__link"
+                          href={profile.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {profile.url}
+                        </a>
+                      </div>
+                      <div className="profile-row__actions">
+                        <button
+                          type="button"
+                          className="btn-pill"
+                          onClick={() => copyText(profile.handle, handleKey)}
+                        >
+                          {copiedKey === handleKey
+                            ? "Скопировано!"
+                            : "Копировать ник"}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-pill"
+                          onClick={() => copyText(profile.url, urlKey)}
+                        >
+                          {copiedKey === urlKey
+                            ? "Скопировано!"
+                            : "Копировать ссылку"}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
             </section>
           </div>
         )}
